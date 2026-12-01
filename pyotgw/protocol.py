@@ -4,9 +4,9 @@ import asyncio
 import logging
 import re
 
-from pyotgw import vars as v
-from pyotgw.commandprocessor import CommandProcessor
-from pyotgw.messageprocessor import MessageProcessor
+from . import vars as v
+from .commandprocessor import CommandProcessor
+from .messageprocessor import MessageProcessor
 
 _LOGGER = logging.getLogger(__name__)
 

@@ -5,9 +5,9 @@ import logging
 from contextlib import suppress
 from datetime import datetime
 
-from pyotgw import vars as v
-from pyotgw.connection import ConnectionManager
-from pyotgw.status import StatusManager
+from . import vars as v
+from .connection import ConnectionManager
+from .status import StatusManager
 
 _LOGGER = logging.getLogger(__name__)
 

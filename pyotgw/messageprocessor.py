@@ -4,8 +4,8 @@ import asyncio
 import logging
 import re
 
-import pyotgw.messages as m
-import pyotgw.vars as v
+from . import messages as m
+from . import vars as v
 
 _LOGGER = logging.getLogger(__name__)
 

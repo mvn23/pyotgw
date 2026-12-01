@@ -11,7 +11,7 @@ from functools import partial
 import serial
 import serial_asyncio_fast
 
-from pyotgw.protocol import OpenThermProtocol
+from .protocol import OpenThermProtocol
 
 CONNECTION_TIMEOUT = 5
 
