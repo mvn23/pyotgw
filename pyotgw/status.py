@@ -4,7 +4,7 @@ import asyncio
 import logging
 from copy import deepcopy
 
-from pyotgw import vars as v
+from . import vars as v
 
 _LOGGER = logging.getLogger(__name__)
 

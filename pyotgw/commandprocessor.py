@@ -5,7 +5,7 @@ import logging
 import re
 from asyncio.queues import QueueFull
 
-from pyotgw import vars as v
+from . import vars as v
 
 _LOGGER = logging.getLogger(__name__)
 
