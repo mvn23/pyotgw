@@ -1,5 +1,20 @@
 # pyotgw Changelog
 
+### 2.3.0
+- Use relative imports (#116)
+- Drop struct in favor of int.from_bytes (#115)
+- Fix return values (#114)
+- Fix default datetime in set_clock
+- Improve handling of set_max_relative_mod arguments (#112)
+- Add hot water push support (#111)
+- Update github CI config (#110)
+- Update .pre-commit-config.yaml (#109)
+- Improve status command response handling (#108)
+- Add new message IDs 34-39 (#105)
+- Improve get_status robustness. (#104)
+- Update python versions (#103)
+- Increase robustness of retry logic in CommandProcessor. Update tests accordingly. (#102)
+
 ### 2.2.3
 - Fix status while disconnected (#96)
 
