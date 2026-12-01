@@ -84,7 +84,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         value = f"{temp:2.1f}"
         ret = await self._wait_for_cmd(cmd, value, timeout)
         if ret is None:
-            return None
+            return
         ret = float(ret)
         if 0 <= ret <= 30:
             if ret == 0:
@@ -114,10 +114,10 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         """
         cmd = v.OTGW_CMD_TEMP_SENSOR
         if func not in "OR":
-            return None
+            return
         ret = await self._wait_for_cmd(cmd, func, timeout)
         if ret is None:
-            return None
+            return
         status_otgw = {v.OTGW_TEMP_SENSOR: ret}
         self.status.submit_partial_update(v.OTGW, status_otgw)
         return ret
@@ -137,7 +137,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         cmd = v.OTGW_CMD_OUTSIDE_TEMP
         status_thermostat = {}
         if temp < -40:
-            return None
+            return
         value = f"{temp:2.1f}"
         ret = await self._wait_for_cmd(cmd, value, timeout)
         if ret is None:
@@ -150,7 +150,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         self.status.submit_partial_update(v.THERMOSTAT, status_thermostat)
         return ret
 
-    async def set_clock(self, date=datetime.now(), timeout=v.OTGW_DEFAULT_TIMEOUT):
+    async def set_clock(self, date=None, timeout=v.OTGW_DEFAULT_TIMEOUT):
         """
         Change the time and day of the week of the thermostat. The
         gateway will send the specified time and day of the week in
@@ -161,6 +161,8 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
 
         This method is a coroutine
         """
+        if date is None:
+            date = datetime.now()
         cmd = v.OTGW_CMD_SET_CLOCK
         value = f"{date.strftime('%H:%M')}/{date.isoweekday()}"
         return await self._wait_for_cmd(cmd, value, timeout)
@@ -300,7 +302,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         status_otgw = {}
         ret = await self._wait_for_cmd(cmd, state, timeout)
         if ret is None:
-            return None
+            return
         if ret in ["0", "1"]:
             ret = int(ret)
         if ret != "P":
@@ -323,7 +325,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         status_otgw = {}
         ret = await self._wait_for_cmd(cmd, mode, timeout)
         if ret is None:
-            return None
+            return
         if mode is v.OTGW_MODE_RESET:
             self.status.reset()
             await self.get_reports()
@@ -362,7 +364,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
             status_otgw = {}
             ret = await self._wait_for_cmd(cmd, mode, timeout)
             if ret is None:
-                return None
+                return
             var = getattr(v, f"OTGW_LED_{led_id}")
             status_otgw[var] = ret
             self.status.submit_partial_update(v.OTGW, status_otgw)
@@ -397,7 +399,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         """
         if gpio_id in "AB" and mode in range(8):
             if mode == 7 and gpio_id != "B":
-                return None
+                return
             cmd = getattr(v, f"OTGW_CMD_GPIO_{gpio_id}")
             status_otgw = {}
             ret = await self._wait_for_cmd(cmd, mode, timeout)
@@ -445,7 +447,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         cmd = v.OTGW_CMD_ADD_ALT
         alt = int(alt)
         if alt < 1 or alt > 255:
-            return None
+            return
         ret = await self._wait_for_cmd(cmd, alt, timeout)
         if ret is not None:
             return int(ret)
@@ -467,7 +469,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         cmd = v.OTGW_CMD_DEL_ALT
         alt = int(alt)
         if alt < 1 or alt > 255:
-            return None
+            return
         ret = await self._wait_for_cmd(cmd, alt, timeout)
         if ret is not None:
             return int(ret)
@@ -486,7 +488,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         cmd = v.OTGW_CMD_UNKNOWN_ID
         unknown_id = int(unknown_id)
         if unknown_id < 1 or unknown_id > 255:
-            return None
+            return
         ret = await self._wait_for_cmd(cmd, unknown_id, timeout)
         if ret is not None:
             return int(ret)
@@ -503,7 +505,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         cmd = v.OTGW_CMD_KNOWN_ID
         unknown_id = int(unknown_id)
         if unknown_id < 1 or unknown_id > 255:
-            return None
+            return
         ret = await self._wait_for_cmd(cmd, unknown_id, timeout)
         if ret is not None:
             return int(ret)
@@ -619,7 +621,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         This method is a coroutine
         """
         if ch_bit not in [0, 1]:
-            return None
+            return
         cmd = v.OTGW_CMD_CONTROL_HEATING
         status_boiler = {}
         ret = await self._wait_for_cmd(cmd, ch_bit, timeout)
@@ -642,7 +644,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         This method is a coroutine
         """
         if ch_bit not in [0, 1]:
-            return None
+            return
         cmd = v.OTGW_CMD_CONTROL_HEATING_2
         status_boiler = {}
         ret = await self._wait_for_cmd(cmd, ch_bit, timeout)
@@ -662,7 +664,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         This method is a coroutine
         """
         if not 0 <= pct <= 100:
-            return None
+            return
         cmd = v.OTGW_CMD_VENT
         status_boiler = {}
         ret = await self._wait_for_cmd(cmd, pct, timeout)
@@ -687,8 +689,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
 
         This method is a coroutine
         """
-        ret = await self._wait_for_cmd(cmd, state, timeout)
-        return ret
+        return await self._wait_for_cmd(cmd, state, timeout)
 
     def subscribe(self, coro):
         """
@@ -718,7 +719,7 @@ class OpenThermGateway:  # pylint: disable=too-many-public-methods
         This method is a coroutine.
         """
         if not self.connection.connected:
-            return None
+            return
         try:
             return await asyncio.wait_for(
                 self._protocol.command_processor.issue_cmd(cmd, value),
