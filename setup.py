@@ -13,7 +13,7 @@ def read(fname):
 
 setup(
     name="pyotgw",
-    version="2.2.3",
+    version="2.3.0",
     author="Milan van Nugteren",
     author_email="milan@network23.nl",
     description=(
@@ -24,7 +24,7 @@ setup(
     keywords="opentherm gateway otgw",
     url="https://github.com/mvn23/pyotgw",
     packages=["pyotgw"],
-    python_requires=">=3.8",
+    python_requires=">=3.13",
     long_description=read("README.md"),
     long_description_content_type="text/markdown",
     install_requires=["pyserial-asyncio-fast"],
